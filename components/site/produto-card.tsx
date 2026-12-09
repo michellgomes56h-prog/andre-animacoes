@@ -1,6 +1,7 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Plus } from "lucide-react";
+import { useCarrinho } from "@/components/site/carrinho";
 import type { Produto } from "@/lib/produtos-tipos";
 import { linkWhatsAppProduto } from "@/lib/whatsapp";
 import { ProdutoFoto, useFotoProduto } from "@/components/site/produto-foto";
@@ -17,6 +18,7 @@ interface ProdutoCardProps {
  */
 export function ProdutoCard({ produto, onAbrir }: ProdutoCardProps) {
   const foto = useFotoProduto(produto);
+  const { adicionar } = useCarrinho();
 
   return (
     <article className="ingresso relative flex h-full flex-col overflow-hidden">
@@ -65,6 +67,15 @@ export function ProdutoCard({ produto, onAbrir }: ProdutoCardProps) {
           <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
           Quero este
         </a>
+        <button
+          type="button"
+          onClick={() => adicionar(produto)}
+          aria-label={`Adicionar ${produto.nome} ao pedido`}
+          className="relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border-2 border-circo bg-circo px-2 text-base font-extrabold text-creme transition-colors hover:border-circo-escuro hover:bg-circo-escuro"
+        >
+          <Plus className="size-4 shrink-0" aria-hidden="true" />
+          Adicionar
+        </button>
       </div>
     </article>
   );

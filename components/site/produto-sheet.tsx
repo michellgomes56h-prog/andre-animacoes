@@ -4,6 +4,8 @@ import { Check, MessageCircle } from "lucide-react";
 import { formatarPreco, type Produto } from "@/lib/produtos-tipos";
 import { linkWhatsAppProduto } from "@/lib/whatsapp";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { useCarrinho } from "@/components/site/carrinho";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { ProdutoFoto, useFotoProduto } from "@/components/site/produto-foto";
 import { EtiquetaPreco } from "@/components/site/etiqueta-preco";
@@ -29,6 +31,7 @@ export function ProdutoSheet({ produto, aberto, onFechar }: ProdutoSheetProps) {
 
 function ConteudoSheet({ produto }: { produto: Produto }) {
   const foto = useFotoProduto(produto);
+  const { adicionar } = useCarrinho();
   return (
     <div>
       <div className="relative">
@@ -95,6 +98,9 @@ function ConteudoSheet({ produto }: { produto: Produto }) {
           <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
           Quero este no WhatsApp
         </ShinyButton>
+        <Button variant="contorno" size="grande" className="w-full" onClick={() => adicionar(produto)}>
+          Adicionar ao pedido
+        </Button>
       </div>
     </div>
   );
