@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# André Animações — site
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router) + TypeScript + Tailwind CSS 4 + shadcn/ui (estrutura) + lucide-react + framer-motion.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # build de produção
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde mexer
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| O quê | Arquivo |
+|---|---|
+| Telefone, Instagram, cidade, mapa, depoimentos on/off | `lib/site.ts` |
+| Produtos, preços, categorias | `data/produtos.json` (fotos em `public/fotos/produtos`) |
+| Ilustração de um produto (IA, futuro) | adicionar `"foto_ilustracao": "/fotos/ilustracoes/x.png"` no produto: o card passa a mostrar "Ilustração" + botão "Ver foto real" |
+| Depoimentos reais | `lib/depoimentos.ts` + `mostrarDepoimentos: true` em `lib/site.ts` |
+| URL pública (Open Graph/JSON-LD) | variável `NEXT_PUBLIC_SITE_URL` na Vercel |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`observacao_interna` do JSON nunca vai para o navegador (`lib/produtos.ts` é `server-only`).
 
-## Learn More
+## Deploy (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+Suba para o GitHub e importe o repositório na Vercel (sem configuração extra). Defina `NEXT_PUBLIC_SITE_URL` com o domínio final.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pendências (confirmar com o André — o site não inventa nada)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Cidade/região atendida e `mapaQuery` (`lib/site.ts`). Enquanto "PENDENTE": aparece "Consulte sua região pelo WhatsApp" e o mapa fica escondido.
+2. Preço do Mini Tobogã com Escorrega (catálogo: R$ 550 no título, 500 e 600 na descrição). O site mostra "a partir de R$ 500".
+3. Medidas do Tobogã de 12 anos (largura/altura trocadas entre foto e texto). A foto traz medidas escritas.
+4. Direito de uso das fotos com crédito de fotógrafo (@mi.fotografia, @zenildabrasil).
+5. Depoimentos reais, se existirem.
+6. Fotos novas para: cama elástica 2,20 m, Acerte o Alvo, Tobogã Centopeia (vieram de print).
+7. Dois brinquedos têm o formato de personagens licenciados (as fotos mostram o personagem). Os nomes já foram trocados, mas a imagem continua visível: avaliar o risco ou substituir as fotos.

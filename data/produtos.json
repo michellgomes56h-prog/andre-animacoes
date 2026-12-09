@@ -1,0 +1,422 @@
+{
+  "categorias": [
+    {
+      "id": "magica",
+      "nome": "Show de Mágica"
+    },
+    {
+      "id": "pula-pulas",
+      "nome": "Pula-pulas e Castelos"
+    },
+    {
+      "id": "toboguas",
+      "nome": "Tobogãs e Escaladas"
+    },
+    {
+      "id": "competicao",
+      "nome": "Competição"
+    },
+    {
+      "id": "baby",
+      "nome": "Baby"
+    },
+    {
+      "id": "camas-elasticas",
+      "nome": "Camas Elásticas"
+    },
+    {
+      "id": "recreacao",
+      "nome": "Recreação e Festa"
+    }
+  ],
+  "produtos": [
+    {
+      "id": "pacote-show-de-magica",
+      "nome": "Pacote Show de Mágica",
+      "categoria": "magica",
+      "preco": null,
+      "idade": null,
+      "detalhes": [
+        "Brincadeiras + Bola Mania",
+        "Discotequinha: 2 luzes, 1 pista, 1 caixa de som, 1 máquina de fumaça, 1 notebook",
+        "Show exclusivo de mágica com o mágico André",
+        "2 recreadores",
+        "Atende até 30 crianças",
+        "Duração: 4 horas"
+      ],
+      "foto_real": "/fotos/produtos/pacote-show-de-magica.jpg",
+      "observacao_interna": "Sem preço no catálogo: exibir \"Consulte valores\"."
+    },
+    {
+      "id": "show-de-magica",
+      "nome": "Show de Mágica",
+      "categoria": "magica",
+      "preco": 900,
+      "idade": null,
+      "detalhes": [
+        "Figurino, som e microfone",
+        "50 minutos de show de mágica"
+      ],
+      "foto_real": "/fotos/produtos/show-de-magica.jpg"
+    },
+    {
+      "id": "pula-pula-inflavel",
+      "nome": "Pula Pula Inflável",
+      "categoria": "pula-pulas",
+      "preco": 300,
+      "idade": "até 7 anos",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/pula-pula-inflavel.jpg"
+    },
+    {
+      "id": "castelo-inflavel",
+      "nome": "Castelo Inflável",
+      "categoria": "pula-pulas",
+      "preco": 430,
+      "idade": "até 8 anos",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/castelo-inflavel.jpg"
+    },
+    {
+      "id": "pula-pula-tematico-escorrega",
+      "nome": "Pula Pula Escorrega Temático",
+      "categoria": "pula-pulas",
+      "preco": 430,
+      "idade": "até 7 anos",
+      "detalhes": [
+        "Com escorrega"
+      ],
+      "foto_real": "/fotos/produtos/pula-pula-tematico-escorrega.jpg",
+      "observacao_interna": "No catálogo é um personagem licenciado (Bob Esponja). Não usar o nome do personagem no site."
+    },
+    {
+      "id": "pula-pula-tematico-perna-longa",
+      "nome": "Pula Pula Perna Longa Temático",
+      "categoria": "pula-pulas",
+      "preco": 430,
+      "idade": "até 8 anos",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/pula-pula-tematico-perna-longa.jpg",
+      "observacao_interna": "No catálogo é um personagem licenciado (Pernalonga). Não usar o nome do personagem no site."
+    },
+    {
+      "id": "kid-play",
+      "nome": "Kid Play",
+      "categoria": "pula-pulas",
+      "preco": 450,
+      "idade": "até 7 anos",
+      "detalhes": [
+        "Pula pula com obstáculo e escorrega",
+        "Medidas: 4,50 m (C) × 2,50 m (L) × 2,50 m (A)"
+      ],
+      "foto_real": "/fotos/produtos/kid-play.jpg"
+    },
+    {
+      "id": "cubo-magico",
+      "nome": "Cubo Mágico",
+      "categoria": "pula-pulas",
+      "preco": 450,
+      "idade": "até 6 anos",
+      "detalhes": [
+        "Pula pula inflável com obstáculo, escorrega e piscina de bolinhas",
+        "Medidas: 3,40 m (L) × 4,20 m (C) × 2,00 m (A)"
+      ],
+      "foto_real": "/fotos/produtos/cubo-magico.jpg"
+    },
+    {
+      "id": "mini-circuito",
+      "nome": "Mini Circuito",
+      "categoria": "pula-pulas",
+      "preco": 400,
+      "idade": "até 6 anos",
+      "detalhes": [
+        "Medidas: 3 m (C) × 2 m (L) × 2 m (A)"
+      ],
+      "foto_real": "/fotos/produtos/mini-circuito.jpg"
+    },
+    {
+      "id": "mult-play",
+      "nome": "Mult Play",
+      "categoria": "pula-pulas",
+      "preco": 800,
+      "idade": "até 10 anos",
+      "detalhes": [
+        "Medidas: 6 m (C) × 4 m (L) × 3 m (A)",
+        "Brinquedo com 120 kg",
+        "Não subimos escada: certifique-se de que o elevador aguenta o peso"
+      ],
+      "foto_real": "/fotos/produtos/mult-play.jpg"
+    },
+    {
+      "id": "mini-toboga-escorrega",
+      "nome": "Mini Tobogã com Escorrega",
+      "categoria": "toboguas",
+      "preco": 500,
+      "idade": null,
+      "detalhes": [
+        "Medidas: 5 m (C) × 2,5 m (L) × 2,5 m (A)",
+        "Motor e 1 monitor"
+      ],
+      "foto_real": "/fotos/produtos/mini-toboga-escorrega.jpg",
+      "variantes": [
+        {
+          "nome": "Com bolinhas (até 7 anos)",
+          "preco": 500
+        },
+        {
+          "nome": "Com água (todas as idades)",
+          "preco": 600
+        }
+      ],
+      "observacao_interna": "O catálogo mostra R$ 550 no título mas 500/600 na descrição. CONFIRMAR com o André."
+    },
+    {
+      "id": "mini-toboga-piscina",
+      "nome": "Mini Tobogã com Piscina",
+      "categoria": "toboguas",
+      "preco": 550,
+      "idade": null,
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/mini-toboga-piscina.jpg",
+      "variantes": [
+        {
+          "nome": "Com bolinhas (até 6 anos)",
+          "preco": 550
+        },
+        {
+          "nome": "Com água (todas as idades)",
+          "preco": 600
+        }
+      ]
+    },
+    {
+      "id": "toboga-12-anos",
+      "nome": "Tobogã",
+      "categoria": "toboguas",
+      "preco": 650,
+      "idade": "até 12 anos",
+      "detalhes": [
+        "Medidas: 5 m (C) × 3 m (L) × 4,20 m (A)"
+      ],
+      "foto_real": "/fotos/produtos/toboga-12-anos.jpg",
+      "observacao_interna": "A descrição do catálogo troca largura/altura; a foto mostra 4,20 de altura. CONFIRMAR."
+    },
+    {
+      "id": "toboga-centopeia",
+      "nome": "Tobogã Centopeia",
+      "categoria": "toboguas",
+      "preco": 430,
+      "idade": "até 8 anos",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/toboga-centopeia.jpg"
+    },
+    {
+      "id": "mini-escalada-escorrega",
+      "nome": "Mini Escalada com Escorrega",
+      "categoria": "toboguas",
+      "preco": 550,
+      "idade": "até 8 anos",
+      "detalhes": [
+        "Medidas: 4 m (C) × 3 m (L) × 2,5 m (A)",
+        "1 monitor"
+      ],
+      "foto_real": "/fotos/produtos/mini-escalada-escorrega.jpg"
+    },
+    {
+      "id": "basket-inflavel",
+      "nome": "Basket Inflável",
+      "categoria": "competicao",
+      "preco": 300,
+      "idade": "a partir de 6 anos",
+      "detalhes": [
+        "Tamanho 2 × 2 m",
+        "Acompanha 2 bolas",
+        "Motor e 1 monitor"
+      ],
+      "foto_real": "/fotos/produtos/basket-inflavel.jpg"
+    },
+    {
+      "id": "chute-a-gol",
+      "nome": "Chute a Gol",
+      "categoria": "competicao",
+      "preco": 300,
+      "idade": "a partir de 4 anos",
+      "detalhes": [
+        "Chute a gol + bola + monitor"
+      ],
+      "foto_real": "/fotos/produtos/chute-a-gol.jpg"
+    },
+    {
+      "id": "air-soccer",
+      "nome": "Air Soccer Inflável",
+      "categoria": "competicao",
+      "preco": 300,
+      "idade": "a partir de 5 anos",
+      "detalhes": [
+        "Competição"
+      ],
+      "foto_real": "/fotos/produtos/air-soccer.jpg"
+    },
+    {
+      "id": "corrida-maluca",
+      "nome": "Corrida Maluca",
+      "categoria": "competicao",
+      "preco": 250,
+      "idade": "a partir de 5 anos",
+      "detalhes": [
+        "Competição"
+      ],
+      "foto_real": "/fotos/produtos/corrida-maluca.jpg"
+    },
+    {
+      "id": "acerte-o-alvo",
+      "nome": "Acerte o Alvo",
+      "categoria": "competicao",
+      "preco": 350,
+      "idade": "a partir de 6 anos",
+      "detalhes": [
+        "Modo alvo, modo tênis e modo nerf",
+        "Acompanha acessórios",
+        "1 monitor"
+      ],
+      "foto_real": "/fotos/produtos/acerte-o-alvo.jpg"
+    },
+    {
+      "id": "guerra-de-cotonete",
+      "nome": "Guerra de Cotonete",
+      "categoria": "competicao",
+      "preco": 550,
+      "idade": "acima de 7 anos",
+      "detalhes": [
+        "Medidas: 4 m × 4 m",
+        "2 hastes, 2 apoios, 1 monitor, 1 motor"
+      ],
+      "foto_real": "/fotos/produtos/guerra-de-cotonete.jpg"
+    },
+    {
+      "id": "futebol-de-sabao",
+      "nome": "Futebol de Sabão",
+      "categoria": "competicao",
+      "preco": 1100,
+      "idade": "até 12 anos",
+      "detalhes": [
+        "Campo de futebol inflável 4 m × 8 m",
+        "Brincam 6 crianças",
+        "Inclui lona, brinquedo, extensão, motor, mangueira, balde, sabão e monitor"
+      ],
+      "foto_real": "/fotos/produtos/futebol-de-sabao.jpg"
+    },
+    {
+      "id": "arena-nerf",
+      "nome": "Arena Nerf",
+      "categoria": "competicao",
+      "preco": 500,
+      "idade": null,
+      "detalhes": [
+        "7 barricadas de proteção, 6 armas, óculos de proteção, dardos de espuma, capacete e toucas ninja",
+        "Jogam 6 usuários"
+      ],
+      "foto_real": "/fotos/produtos/arena-nerf.jpg"
+    },
+    {
+      "id": "cantinho-baby",
+      "nome": "Cantinho Baby",
+      "categoria": "baby",
+      "preco": 700,
+      "idade": null,
+      "detalhes": [
+        "10 brinquedos",
+        "Mini piscina de bolinhas e escorregador",
+        "2 tapetes e 10 cercas (20 metros)",
+        "2 monitores",
+        "Atende 10 crianças"
+      ],
+      "foto_real": "/fotos/produtos/cantinho-baby.jpg"
+    },
+    {
+      "id": "piscina-de-bolinha",
+      "nome": "Piscina de Bolinha Interativa",
+      "categoria": "baby",
+      "preco": 350,
+      "idade": "até 5 anos",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/piscina-de-bolinha.jpg"
+    },
+    {
+      "id": "cama-elastica-2-20",
+      "nome": "Cama Elástica 2,20 m",
+      "categoria": "camas-elasticas",
+      "preco": 330,
+      "idade": "até 5 anos",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/cama-elastica-2-20.jpg"
+    },
+    {
+      "id": "cama-elastica-3-20",
+      "nome": "Cama Elástica 3,20 m",
+      "categoria": "camas-elasticas",
+      "preco": 400,
+      "idade": "até 12 anos",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/cama-elastica-3-20.jpg"
+    },
+    {
+      "id": "cama-elastica-4-20",
+      "nome": "Cama Elástica 4,20 m",
+      "categoria": "camas-elasticas",
+      "preco": 500,
+      "idade": "adulto",
+      "detalhes": [],
+      "foto_real": "/fotos/produtos/cama-elastica-4-20.jpg"
+    },
+    {
+      "id": "bola-mania-basica",
+      "nome": "Bola Mania Básica",
+      "categoria": "recreacao",
+      "preco": 350,
+      "idade": null,
+      "detalhes": [
+        "Espada, cachorrinho, flor e coração",
+        "Distribuição por 3 horas",
+        "1 monitor"
+      ],
+      "foto_real": "/fotos/produtos/bola-mania-basica.jpg"
+    },
+    {
+      "id": "pintura-facial",
+      "nome": "Pintura Facial",
+      "categoria": "recreacao",
+      "preco": 400,
+      "idade": null,
+      "detalhes": [
+        "Período de 4 horas"
+      ],
+      "foto_real": "/fotos/produtos/pintura-facial.jpg"
+    },
+    {
+      "id": "water-ball",
+      "nome": "Water Ball",
+      "categoria": "recreacao",
+      "preco": 700,
+      "idade": null,
+      "detalhes": [
+        "Bola de 1,5 m: somente crianças",
+        "Bola de 1,8 m: atende adolescentes"
+      ],
+      "foto_real": "/fotos/produtos/water-ball.jpg",
+      "observacao_interna": "No catálogo aparece como \"Walter ball\". Escrever Water Ball."
+    },
+    {
+      "id": "barraca-algodao-doce-pipoca",
+      "nome": "Barraca de Algodão Doce ou Pipoca",
+      "categoria": "recreacao",
+      "preco": 450,
+      "idade": null,
+      "detalhes": [
+        "Fornece até 200 unidades em 4 horas",
+        "Material incluso"
+      ],
+      "foto_real": "/fotos/produtos/barraca-algodao-doce-pipoca.jpg"
+    }
+  ]
+}

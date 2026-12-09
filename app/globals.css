@@ -1,26 +1,402 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+/* ───────── Marca "Circo vintage" ───────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --circo: #b3202a; /* vermelho-circo: botões, listras, destaques */
+  --circo-escuro: #8e1820;
+  --creme: #f6ebd0; /* fundo claro e texto sobre escuro */
+  --creme-2: #efe1be; /* creme "papel envelhecido" para alternar seções */
+  --noite: #0e1a3a; /* azul-noite: hero, mágica, rodapé */
+  --ouro: #c9a24b; /* dourado fosco: SÓ detalhes sobre o azul-noite */
+  --tinta: #1b1b1b; /* texto sobre creme */
+  --tinta-suave: #5a4d3c; /* texto secundário sobre creme (≈6,9:1) */
+  --creme-suave: #d8ccae; /* texto secundário sobre azul-noite (≈11:1) */
+
+  /* tokens shadcn mapeados para a marca */
+  --background: var(--noite);
+  --foreground: var(--creme);
+  --primary: var(--ouro);
+  --primary-foreground: var(--noite);
+  --muted-foreground: var(--creme-suave);
+  --border: rgb(201 162 75 / 0.45);
+  --ring: var(--ouro);
+  --radius: 0.75rem;
+
+  --foco: var(--noite); /* anel de foco: azul-noite sobre creme, dourado sobre azul */
 }
 
 @theme inline {
+  --color-circo: var(--circo);
+  --color-circo-escuro: var(--circo-escuro);
+  --color-creme: var(--creme);
+  --color-creme-2: var(--creme-2);
+  --color-noite: var(--noite);
+  --color-ouro: var(--ouro);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-creme-suave: var(--creme-suave);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-alfa), "Rockwell", "Georgia", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ───────── Base ───────── */
+html {
+  scroll-padding-top: 3.5rem; /* altura do cabeçalho fixo */
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--noite);
+  color: var(--creme);
+  font-family: var(--font-sans);
+  font-size: 1rem; /* corpo: mínimo 16px */
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* Alfa Slab One só existe em peso 400: nunca deixar o navegador "engrossar" */
+.font-display {
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.015em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+.tema-escuro {
+  --foco: var(--ouro);
+}
+.tema-claro {
+  --foco: var(--noite);
+}
+
+/* Fileira de filtros: rola na horizontal, sem barra. */
+.rolagem-horizontal {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rolagem-horizontal::-webkit-scrollbar {
+  display: none;
+}
+
+/* ───────── Ingresso: card creme, borda de 2px azul-noite, sombra sólida deslocada ───────── */
+.ingresso {
+  background: var(--creme);
+  color: var(--tinta);
+  border: 2px solid var(--noite);
+  border-radius: 0.625rem;
+  box-shadow: 4px 4px 0 0 var(--noite);
+}
+/* o mesmo ingresso sobre azul-noite: moldura e sombra douradas */
+.ingresso-ouro {
+  border-color: var(--ouro);
+  box-shadow: 4px 4px 0 0 var(--ouro);
+}
+
+/* ───────── Etiqueta de preço (formato de ingresso, com entalhes laterais) ───────── */
+.etiqueta {
+  --r: 0.42rem;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.2rem 1rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--creme);
+  background: var(--circo);
+  border-radius: 0.2rem;
+  -webkit-mask:
+    radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--r) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--r) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+
+/* ───────── Faixa de toldo: listras vermelho/creme com a barra de baixo em ondas ───────── */
+.toldo {
+  display: block;
+  height: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cpath d='M0 0H16V16A8 8 0 0 1 0 16Z' fill='%23B3202A'/%3E%3Cpath d='M16 0H32V16A8 8 0 0 1 16 16Z' fill='%23F6EBD0'/%3E%3Cpath d='M0 16A8 8 0 0 0 16 16M16 16A8 8 0 0 0 32 16' fill='none' stroke='%230E1A3A' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 32px 24px;
+}
+@media (min-width: 768px) {
+  .toldo {
+    height: 36px;
+    background-size: 48px 36px;
+  }
+}
+
+/* ───────── Holofote do hero ───────── */
+.holofote {
+  --cx: 60%;
+  background: linear-gradient(to bottom, rgb(255 246 220 / 0.34), rgb(255 246 220 / 0.05) 80%, transparent);
+  clip-path: polygon(
+    calc(var(--cx) - 11%) 0,
+    calc(var(--cx) + 11%) 0,
+    calc(var(--cx) + 40%) 100%,
+    calc(var(--cx) - 40%) 100%
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
+}
+@media (min-width: 768px) {
+  .holofote {
+    --cx: 74%;
+  }
+}
+
+/* ───────── Efeitos (CSS puro; desligados com prefers-reduced-motion) ───────── */
+@keyframes saida-da-cartola {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes cintilar {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .saida-da-cartola {
+    animation: saida-da-cartola 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--atraso, 0ms);
+  }
+  .estrela {
+    animation: cintilar var(--dur, 4s) ease-in-out infinite;
+    animation-delay: var(--atraso, 0s);
+  }
+}
+
+/* ───────── ShinyButton (CSS movido do styled-jsx para cá) ───────── */
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --gradient-angle-offset {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --gradient-percent {
+  syntax: "<percentage>";
+  initial-value: 5%;
+  inherits: false;
+}
+@property --gradient-shine {
+  syntax: "<color>";
+  initial-value: white;
+  inherits: false;
+}
+
+.shiny-cta {
+  --shiny-cta-bg: #b3202a; /* vermelho-circo */
+  --shiny-cta-bg-subtle: #8e1820;
+  --shiny-cta-fg: #f6ebd0;
+  --shiny-cta-highlight: #c9a24b; /* dourado fosco (era azul) */
+  --shiny-cta-highlight-subtle: #e4cb8a;
+  --animation: gradient-angle linear infinite;
+  --duration: 3s;
+  --shadow-size: 2px;
+  --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem; /* alvo de toque (≥ 44px) */
+  max-width: 100%;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 360px;
+  color: var(--shiny-cta-fg);
+  background:
+    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent,
+        var(--shiny-cta-highlight) var(--gradient-percent),
+        var(--gradient-shine) calc(var(--gradient-percent) * 2),
+        var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+        transparent calc(var(--gradient-percent) * 4)
+      )
+      border-box;
+  box-shadow: inset 0 0 0 1px var(--shiny-cta-bg-subtle);
+  transition: var(--transition);
+  transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine;
+}
+
+.shiny-cta:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 4px;
+  border-radius: 360px;
+}
+
+.shiny-cta::before,
+.shiny-cta::after,
+.shiny-cta > span::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  z-index: -1;
+}
+
+.shiny-cta:active {
+  translate: 0 1px;
+}
+
+/* Padrão de pontinhos */
+.shiny-cta::before {
+  --size: calc(100% - var(--shadow-size) * 3);
+  --position: 2px;
+  --space: calc(var(--position) * 2);
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(
+      circle at var(--position) var(--position),
+      white calc(var(--position) / 4),
+      transparent 0
+    )
+    padding-box;
+  background-size: var(--space) var(--space);
+  background-repeat: space;
+  mask-image: conic-gradient(from calc(var(--gradient-angle) + 45deg), black, transparent 10% 90%, black);
+  border-radius: inherit;
+  opacity: 0.4;
+  z-index: -1;
+}
+
+/* Brilho interno */
+.shiny-cta::after {
+  --animation: shimmer linear infinite;
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(-50deg, transparent, var(--shiny-cta-highlight), transparent);
+  mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+  opacity: 0.6;
+}
+
+.shiny-cta > span {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.shiny-cta > span::before {
+  --size: calc(100% + 1rem);
+  width: var(--size);
+  height: var(--size);
+  box-shadow: inset 0 -1ex 2rem 4px var(--shiny-cta-highlight);
+  opacity: 0;
+  transition: opacity var(--transition);
+  animation: calc(var(--duration) * 1.5) breathe linear infinite;
+}
+
+/* Animar */
+.shiny-cta,
+.shiny-cta::before,
+.shiny-cta::after {
+  animation:
+    var(--animation) var(--duration),
+    var(--animation) calc(var(--duration) / 0.4) reverse paused;
+  animation-composition: add;
+}
+
+.shiny-cta:is(:hover, :focus-visible) {
+  --gradient-percent: 20%;
+  --gradient-angle-offset: 95deg;
+  --gradient-shine: var(--shiny-cta-highlight-subtle);
+}
+
+.shiny-cta:is(:hover, :focus-visible),
+.shiny-cta:is(:hover, :focus-visible)::before,
+.shiny-cta:is(:hover, :focus-visible)::after {
+  animation-play-state: running;
+}
+
+.shiny-cta:is(:hover, :focus-visible) > span::before {
+  opacity: 1;
+}
+
+@keyframes gradient-angle {
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+@keyframes shimmer {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes breathe {
+  from,
+  to {
+    scale: 1;
+  }
+  50% {
+    scale: 1.2;
+  }
+}
+
+/* Sem movimento: botão estático (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  .shiny-cta,
+  .shiny-cta::before,
+  .shiny-cta::after,
+  .shiny-cta > span::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .shiny-cta:active {
+    translate: none;
+  }
 }
