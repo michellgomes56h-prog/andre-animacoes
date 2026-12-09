@@ -91,7 +91,7 @@ function ConteudoSheet({ produto }: { produto: Produto }) {
           </div>
         )}
 
-        <ShinyButton href={linkWhatsAppProduto(produto.nome)} externo className="w-full">
+        <ShinyButton href={linkWhatsAppProduto(produto.nome, produto.fotoReal)} externo className="w-full">
           <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
           Quero este no WhatsApp
         </ShinyButton>

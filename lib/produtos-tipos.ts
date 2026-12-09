@@ -13,7 +13,7 @@ export interface Produto {
   preco: number | null;
   idade: string | null;
   detalhes: string[];
-  fotoReal: string;
+  fotoReal?: string; // ausente = produto ainda sem foto (mostra o nome no lugar)
   fotoIlustracao?: string;
   variantes?: Variante[];
 }

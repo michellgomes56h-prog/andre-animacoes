@@ -1,4 +1,4 @@
-# André Animações — site
+# André Animação — site
 
 Next.js (App Router) + TypeScript + Tailwind CSS 4 + shadcn/ui (estrutura) + lucide-react + framer-motion.
 

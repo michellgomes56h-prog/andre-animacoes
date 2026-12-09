@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 const INICIAL = 8;
 
-export function Galeria({ fotos }: { fotos: Produto[] }) {
+export function Galeria({ fotos }: { fotos: (Produto & { fotoReal: string })[] }) {
   const [todas, setTodas] = useState(false);
   const [indice, setIndice] = useState<number | null>(null);
   const [aberto, setAberto] = useState(false);

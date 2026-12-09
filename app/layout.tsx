@@ -7,7 +7,7 @@ import { MotionProvider } from "@/components/site/motion-provider";
 const nunito = Nunito_Sans({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
 const alfa = Alfa_Slab_One({ subsets: ["latin"], weight: "400", variable: "--font-alfa", display: "swap" });
 
-const TITULO = "André Animações | Brinquedos infláveis, recreação e show de mágica";
+const TITULO = "André Animação | Brinquedos infláveis, recreação e show de mágica";
 const DESCRICAO =
   "Locação de brinquedos infláveis, recreação infantil e show de mágica para a sua festa. Peça seu orçamento pelo WhatsApp.";
 

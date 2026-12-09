@@ -17,7 +17,9 @@ const FORA_DA_GALERIA = new Set([
 ]);
 
 export function SecaoGaleria() {
-  const fotos = produtosVitrine.filter((p) => !FORA_DA_GALERIA.has(p.id));
+  const fotos = produtosVitrine.filter(
+    (p): p is typeof p & { fotoReal: string } => Boolean(p.fotoReal) && !FORA_DA_GALERIA.has(p.id),
+  );
   return (
     <section id="galeria" aria-labelledby="titulo-galeria" className="tema-claro bg-creme-2 text-tinta">
       <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">

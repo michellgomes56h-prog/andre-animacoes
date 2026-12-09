@@ -383,6 +383,20 @@
       "foto_real": "/fotos/produtos/bola-mania-basica.jpg"
     },
     {
+      "id": "pacote-recrear",
+      "nome": "Pacote Recrear",
+      "categoria": "recreacao",
+      "preco": null,
+      "idade": null,
+      "detalhes": [
+        "2 recreadores",
+        "Brincadeiras",
+        "Oficina de massinha",
+        "Bola mania"
+      ],
+      "observacao_interna": "Incluído a pedido do André pelo WhatsApp. Sem preço e sem foto ainda: mostrar \"Consulte valores\"."
+    },
+    {
       "id": "pintura-facial",
       "nome": "Pintura Facial",
       "categoria": "recreacao",

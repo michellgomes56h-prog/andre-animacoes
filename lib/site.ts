@@ -3,7 +3,7 @@
  * "PENDENTE" = ainda não confirmado com o André: o site NÃO inventa nada nesses casos.
  */
 export const SITE = {
-  nome: "André Animações",
+  nome: "André Animação",
   slogan: "Locação de brinquedos, recreação e show de mágica",
   whatsappNumero: "5527992538260",
   whatsappExibicao: "(27) 99253-8260",
@@ -17,7 +17,7 @@ export const SITE = {
 
 /** URL oficial do site (usada em Open Graph / JSON-LD). Defina NEXT_PUBLIC_SITE_URL na Vercel. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://andreanimacoes.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://andre-animacoes.vercel.app"
 ).replace(/\/$/, "");
 
 export const cidadeConfirmada = SITE.cidade !== "PENDENTE";

@@ -56,7 +56,7 @@ export function ProdutoCard({ produto, onAbrir }: ProdutoCardProps) {
           <EtiquetaPreco produto={produto} />
         </div>
         <a
-          href={linkWhatsAppProduto(produto.nome)}
+          href={linkWhatsAppProduto(produto.nome, produto.fotoReal)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Quero este: ${produto.nome} (WhatsApp)`}

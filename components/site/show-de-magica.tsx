@@ -40,13 +40,15 @@ export function ShowDeMagica() {
           <Reveal className="h-full">
             <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
               <div className="relative aspect-[16/10] w-full border-b-2 border-noite">
-                <Image
-                  src={pacote.fotoReal}
-                  alt={altProduto(pacote)}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
+                {pacote.fotoReal && (
+                  <Image
+                    src={pacote.fotoReal}
+                    alt={altProduto(pacote)}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                )}
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -76,7 +78,7 @@ export function ShowDeMagica() {
                 </ul>
 
                 <div className="mt-auto pt-1">
-                  <ShinyButton href={linkWhatsAppProduto(pacote.nome)} externo className="w-full">
+                  <ShinyButton href={linkWhatsAppProduto(pacote.nome, pacote.fotoReal)} externo className="w-full">
                     <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
                     Quero este pacote
                   </ShinyButton>
@@ -89,13 +91,15 @@ export function ShowDeMagica() {
           <Reveal className="h-full" delay={0.06}>
             <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
               <div className="relative aspect-[16/10] w-full border-b-2 border-noite bg-[#38b6ff]">
-                <Image
-                  src={avulso.fotoReal}
-                  alt={altProduto(avulso)}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover object-[50%_35%]"
-                />
+                {avulso.fotoReal && (
+                  <Image
+                    src={avulso.fotoReal}
+                    alt={altProduto(avulso)}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover object-[50%_35%]"
+                  />
+                )}
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -114,7 +118,7 @@ export function ShowDeMagica() {
 
                 <div className="mt-auto pt-1">
                   <Button asChild variant="circo" size="grande" className="w-full">
-                    <a href={linkWhatsAppProduto(avulso.nome)} target="_blank" rel="noopener noreferrer">
+                    <a href={linkWhatsAppProduto(avulso.nome, avulso.fotoReal)} target="_blank" rel="noopener noreferrer">
                       <MessageCircle aria-hidden="true" />
                       Quero o show de mágica
                     </a>

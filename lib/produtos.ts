@@ -15,7 +15,7 @@ interface ProdutoBruto {
   preco: number | null;
   idade: string | null;
   detalhes: string[];
-  foto_real: string;
+  foto_real?: string;
   foto_ilustracao?: string;
   variantes?: Variante[];
   observacao_interna?: string;
