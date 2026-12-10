@@ -21,7 +21,7 @@ export function Hero() {
       className="tema-escuro relative isolate min-h-[88svh] overflow-hidden bg-noite md:min-h-[min(100svh,50rem)]"
     >
       {/* Foto do André (fundo quase preto). A hero NÃO é lazy. */}
-      <picture className="absolute inset-x-0 top-[11svh] z-[-30] block h-[60svh] md:inset-0 md:top-0 md:h-full">
+      <picture className="absolute inset-x-0 top-[11svh] z-[-30] block h-[60svh] [filter:brightness(1.3)_contrast(1.06)] md:inset-0 md:top-0 md:h-full md:[filter:none]">
         <source media="(min-width: 768px)" srcSet={srcSetDesktop} />
         <img
           {...imgProps}
