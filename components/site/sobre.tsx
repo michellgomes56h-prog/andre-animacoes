@@ -1,10 +1,13 @@
-import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { ShinyButton } from "@/components/ui/shiny-button";
+import { CapaRotativa } from "@/components/site/capa-rotativa";
 import { Reveal } from "@/components/site/reveal";
 import { Toldo } from "@/components/site/toldo";
+
+/** Fotos do André com a camiseta da marca (public/fotos/andre). A primeira é a de capa. */
+const FOTOS_ANDRE = ["/fotos/andre/andre-01.jpg", "/fotos/andre/andre-02.jpg", "/fotos/andre/andre-03.jpg"];
 
 export function Sobre() {
   return (
@@ -13,13 +16,7 @@ export function Sobre() {
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pb-10 pt-6 md:grid-cols-2 md:gap-14 md:pb-16 md:pt-10">
         <Reveal>
           <div className="ingresso relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden md:aspect-[4/5] md:max-w-none">
-            <Image
-              src="/fotos/produtos/guerra-de-cotonete.jpg"
-              alt="André segurando as hastes infláveis do brinquedo Guerra de Cotonete, montado na rua para uma festa"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
+            <CapaRotativa fotos={FOTOS_ANDRE} alt="Foto do André com a camiseta da Andre Animação" />
           </div>
         </Reveal>
 
@@ -42,26 +39,6 @@ export function Sobre() {
           </div>
         </Reveal>
       </div>
-
-      <div className="mx-auto max-w-6xl px-4 pb-10 md:pb-16">
-        <ul className="grid grid-cols-3 gap-3 md:gap-5" aria-label="Fotos do André">
-          {FOTOS_ANDRE.map((foto, i) => (
-            <li key={foto} className="ingresso relative aspect-[3/4] overflow-hidden">
-              <Image
-                src={foto}
-                alt={`André Animação, foto ${i + 1}`}
-                fill
-                sizes="(min-width: 768px) 30vw, 33vw"
-                className="object-cover"
-                loading="lazy"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }
-
-/** Fotos do André com a camiseta da marca (public/fotos/andre). */
-const FOTOS_ANDRE = ["/fotos/andre/andre-01.jpg", "/fotos/andre/andre-02.jpg", "/fotos/andre/andre-03.jpg"];
