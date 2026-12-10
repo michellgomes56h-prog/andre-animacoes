@@ -49,6 +49,7 @@ const COLUMNS: readonly FooterColumn[] = [
       { label: "WhatsApp", href: linkWhatsApp(), externo: true },
       { label: `Instagram @${SITE.instagram}`, href: INSTAGRAM_URL, externo: true },
       { label: SITE.whatsappExibicao, href: `tel:+${SITE.whatsappNumero}` },
+      { label: "Avaliar no Google", href: SITE.avaliacaoGoogle, externo: true },
     ],
   },
 ];

@@ -13,6 +13,7 @@ export const SITE = {
   cidade: "PENDENTE", // confirmar com o André
   mapaQuery: "PENDENTE", // ex.: "Vitória, ES" — só preencher depois de confirmado
   mostrarDepoimentos: false, // ligar só com depoimentos reais (ver lib/depoimentos.ts)
+  avaliacaoGoogle: "https://share.google/hWXCq7zUy1WoibywS", // ficha do Google (abre a página para avaliar)
 } as const;
 
 /** URL oficial do site (usada em Open Graph / JSON-LD). Defina NEXT_PUBLIC_SITE_URL na Vercel. */
