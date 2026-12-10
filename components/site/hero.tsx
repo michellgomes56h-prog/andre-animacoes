@@ -13,7 +13,7 @@ export function Hero() {
   } = getImageProps({ ...comum, src: "/fotos/hero/hero-desktop-horizontal.jpg", width: 1672, height: 941 });
   const {
     props: { srcSet: srcSetMobile, ...imgProps },
-  } = getImageProps({ ...comum, src: "/fotos/hero/hero-mobile-vertical.jpg", width: 941, height: 1672 });
+  } = getImageProps({ ...comum, src: "/fotos/hero/hero-mobile-corpo.jpg", width: 1000, height: 1500 });
 
   return (
     <section
@@ -21,7 +21,7 @@ export function Hero() {
       className="tema-escuro relative isolate min-h-[88svh] overflow-hidden bg-noite md:min-h-[min(100svh,50rem)]"
     >
       {/* Foto do André (fundo quase preto). A hero NÃO é lazy. */}
-      <picture className="absolute inset-x-0 -top-[8svh] z-[-30] block h-[64svh] md:inset-0 md:top-0 md:h-full">
+      <picture className="absolute inset-x-0 top-[11svh] z-[-30] block h-[60svh] md:inset-0 md:top-0 md:h-full">
         <source media="(min-width: 768px)" srcSet={srcSetDesktop} />
         <img
           {...imgProps}
@@ -30,7 +30,7 @@ export function Hero() {
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover object-[62%_0%] md:object-[100%_30%]"
+          className="h-full w-full object-cover object-[50%_0%] md:object-[100%_30%]"
         />
       </picture>
 

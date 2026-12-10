@@ -41,7 +41,7 @@ export function ShowDeMagica() {
           <Reveal className="h-full">
             <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
               <div className="relative aspect-[16/10] w-full border-b-2 border-noite">
-                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(pacote)} />
+                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(pacote)} posicao="object-[50%_20%]" />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -84,7 +84,7 @@ export function ShowDeMagica() {
           <Reveal className="h-full" delay={0.06}>
             <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
               <div className="relative aspect-[16/10] w-full border-b-2 border-noite bg-[#38b6ff]">
-                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(avulso)} />
+                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(avulso)} posicao="object-[50%_20%]" />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
