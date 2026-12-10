@@ -394,7 +394,8 @@
         "Oficina de massinha",
         "Bola mania"
       ],
-      "observacao_interna": "Incluído a pedido do André pelo WhatsApp. Sem preço e sem foto ainda: mostrar \"Consulte valores\"."
+      "observacao_interna": "Preço ainda não informado pelo André: mostrar \"Consulte valores\". Foto enviada pelo André (crianças em evento; confirmar autorização de imagem).",
+      "foto_real": "/fotos/produtos/pacote-recrear.jpg"
     },
     {
       "id": "pintura-facial",

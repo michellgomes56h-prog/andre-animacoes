@@ -128,7 +128,28 @@ export function ShowDeMagica() {
             </article>
           </Reveal>
         </div>
+
+        <Reveal>
+          <h3 className="mt-10 font-display text-xl leading-tight md:text-2xl">Fotos do mágico André</h3>
+          <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4" aria-label="Fotos do mágico André">
+            {FOTOS_MAGICA.map((foto, i) => (
+              <li key={foto} className="ingresso relative aspect-[3/4] overflow-hidden">
+                <Image
+                  src={foto}
+                  alt={`Mágico André em show, foto ${i + 1}`}
+                  fill
+                  sizes="(min-width: 768px) 20vw, 50vw"
+                  className="object-cover"
+                  loading="lazy"
+                />
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
 }
+
+/** Fotos do mágico André (public/fotos/magica). */
+const FOTOS_MAGICA = Array.from({ length: 10 }, (_, i) => `/fotos/magica/magica-${String(i + 1).padStart(2, "0")}.jpg`);

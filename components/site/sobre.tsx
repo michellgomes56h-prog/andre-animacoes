@@ -42,6 +42,26 @@ export function Sobre() {
           </div>
         </Reveal>
       </div>
+
+      <div className="mx-auto max-w-6xl px-4 pb-10 md:pb-16">
+        <ul className="grid grid-cols-3 gap-3 md:gap-5" aria-label="Fotos do André">
+          {FOTOS_ANDRE.map((foto, i) => (
+            <li key={foto} className="ingresso relative aspect-[3/4] overflow-hidden">
+              <Image
+                src={foto}
+                alt={`André Animação, foto ${i + 1}`}
+                fill
+                sizes="(min-width: 768px) 30vw, 33vw"
+                className="object-cover"
+                loading="lazy"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
+
+/** Fotos do André com a camiseta da marca (public/fotos/andre). */
+const FOTOS_ANDRE = ["/fotos/andre/andre-01.jpg", "/fotos/andre/andre-02.jpg", "/fotos/andre/andre-03.jpg"];
