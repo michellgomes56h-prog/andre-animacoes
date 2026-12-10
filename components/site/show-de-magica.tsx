@@ -9,6 +9,7 @@ import { EtiquetaPreco } from "@/components/site/etiqueta-preco";
 import { Estrelas } from "@/components/site/estrelas";
 import { Reveal } from "@/components/site/reveal";
 import { Toldo } from "@/components/site/toldo";
+import { CapaRotativa } from "@/components/site/capa-rotativa";
 
 /** Itens que viram "selos" no pacote (saem da lista de "o que inclui" para não repetir). */
 const SELOS_PACOTE = [
@@ -40,15 +41,7 @@ export function ShowDeMagica() {
           <Reveal className="h-full">
             <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
               <div className="relative aspect-[16/10] w-full border-b-2 border-noite">
-                {pacote.fotoReal && (
-                  <Image
-                    src={pacote.fotoReal}
-                    alt={altProduto(pacote)}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                )}
+                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(pacote)} />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -91,15 +84,7 @@ export function ShowDeMagica() {
           <Reveal className="h-full" delay={0.06}>
             <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
               <div className="relative aspect-[16/10] w-full border-b-2 border-noite bg-[#38b6ff]">
-                {avulso.fotoReal && (
-                  <Image
-                    src={avulso.fotoReal}
-                    alt={altProduto(avulso)}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover object-[50%_35%]"
-                  />
-                )}
+                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(avulso)} />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -153,3 +138,6 @@ export function ShowDeMagica() {
 
 /** Fotos do mágico André (public/fotos/magica). */
 const FOTOS_MAGICA = Array.from({ length: 10 }, (_, i) => `/fotos/magica/magica-${String(i + 1).padStart(2, "0")}.jpg`);
+
+/** Capa dos cards de mágica: começa com a foto do coelho e troca ao clicar. */
+const FOTOS_CARD = ["/fotos/magica/capa-coelho.jpg", ...FOTOS_MAGICA];
