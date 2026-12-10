@@ -126,7 +126,7 @@ export function ShowDeMagica() {
         <Reveal>
           <h3 className="mt-10 font-display text-xl leading-tight md:text-2xl">Fotos do mágico André</h3>
           <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4" aria-label="Fotos do mágico André">
-            {FOTOS_MAGICA.map((foto, i) => (
+            {FOTOS_GALERIA.map((foto, i) => (
               <li key={foto} className="ingresso relative aspect-[3/4] overflow-hidden">
                 <Image
                   src={foto}
@@ -147,6 +147,9 @@ export function ShowDeMagica() {
 
 /** Fotos do mágico André (public/fotos/magica). */
 const FOTOS_MAGICA = Array.from({ length: 10 }, (_, i) => `/fotos/magica/magica-${String(i + 1).padStart(2, "0")}.jpg`);
+
+/** Galeria: só as fotos de roupa azul e vermelha que não são capa dos cards (coelho = 04, varinha = 05). */
+const FOTOS_GALERIA = FOTOS_MAGICA.filter((_, i) => i >= 5);
 
 /** Capa dos cards de mágica: começa com a foto do coelho e troca ao clicar. */
 const FOTOS_CARD_PACOTE = ["/fotos/magica/capa-coelho.jpg", ...FOTOS_MAGICA];
