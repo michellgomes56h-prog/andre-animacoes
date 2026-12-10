@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Star } from "lucide-react";
+import { SITE } from "@/lib/site";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { Estrelas } from "@/components/site/estrelas";
@@ -50,6 +51,16 @@ export function Hero() {
 
       <div className="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-8 pt-20 md:min-h-[min(100svh,50rem)] md:justify-center md:pb-16">
         <div className="max-w-xl">
+          <a
+            href={SITE.avaliacaoGoogle}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="saida-da-cartola mb-4 inline-flex min-h-11 items-center gap-2 self-start rounded-full border-2 border-ouro bg-noite/70 px-4 text-base font-bold text-creme hover:bg-noite focus-visible:outline-none"
+            style={{ "--atraso": "40ms" } as React.CSSProperties}
+          >
+            <Star className="size-5 fill-ouro text-ouro" aria-hidden="true" />
+            Avaliar no Google
+          </a>
           <h1
             className="font-display saida-da-cartola text-[1.75rem] leading-[1.18] text-creme [text-wrap:balance] sm:text-4xl lg:text-5xl"
             style={{ "--atraso": "100ms" } as React.CSSProperties}
