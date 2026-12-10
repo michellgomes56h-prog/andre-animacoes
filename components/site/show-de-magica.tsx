@@ -36,44 +36,48 @@ export function ShowDeMagica() {
           <div aria-hidden="true" className="mt-3 h-0.5 w-16 bg-ouro" />
         </Reveal>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-8">
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-2 md:gap-8">
           {/* Pacote */}
           <Reveal className="h-full">
-            <article className="ingresso ingresso-ouro mx-auto flex h-full w-full max-w-[17rem] flex-col overflow-hidden sm:max-w-sm md:max-w-none">
+            <article className="ingresso ingresso-ouro flex h-full w-full flex-col overflow-hidden">
               <div className="relative aspect-[2/3] w-full border-b-2 border-noite md:aspect-[4/3]">
                 <CapaRotativa fotos={FOTOS_CARD_PACOTE} alt={altProduto(pacote)} />
               </div>
-              <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-xl leading-tight">{pacote.nome}</h3>
+              <div className="flex flex-1 flex-col gap-2 p-2.5 md:gap-3 md:p-5">
+                <div className="flex flex-col items-start gap-2 md:flex-row md:flex-wrap md:items-center md:justify-between">
+                  <h3 className="font-display text-base leading-tight md:text-xl">{pacote.nome}</h3>
                   <EtiquetaPreco produto={pacote} />
                 </div>
 
-                <ul className="flex flex-wrap gap-2" aria-label="Resumo do pacote">
-                  {SELOS_PACOTE.map(({ rotulo, Icone }) => (
-                    <li
-                      key={rotulo}
-                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-noite px-3 py-1 text-sm font-bold"
-                    >
-                      <Icone className="size-4" aria-hidden="true" />
-                      {rotulo}
-                    </li>
-                  ))}
-                </ul>
-
-                <ul className="space-y-1.5">
-                  {inclui.map((d) => (
-                    <li key={d} className="flex items-start gap-2 text-base">
-                      <Check className="mt-1 size-4 shrink-0 text-circo" aria-hidden="true" />
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
+                <details className="group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 py-1 text-base font-bold underline decoration-circo decoration-2 underline-offset-4 focus-visible:outline-none">
+                    <span>Ver o que inclui</span>
+                  </summary>
+                  <ul className="mt-2 flex flex-wrap gap-2" aria-label="Resumo do pacote">
+                    {SELOS_PACOTE.map(({ rotulo, Icone }) => (
+                      <li
+                        key={rotulo}
+                        className="inline-flex items-center gap-1.5 rounded-full border-2 border-noite px-3 py-1 text-sm font-bold"
+                      >
+                        <Icone className="size-4" aria-hidden="true" />
+                        {rotulo}
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="mt-2 space-y-1.5">
+                    {inclui.map((d) => (
+                      <li key={d} className="flex items-start gap-2 text-base">
+                        <Check className="mt-1 size-4 shrink-0 text-circo" aria-hidden="true" />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
 
                 <div className="mt-auto pt-1">
                   <ShinyButton href={linkWhatsAppProduto(pacote.nome, pacote.fotoReal)} externo className="w-full">
                     <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
-                    Quero este pacote
+                    Quero<span className="hidden md:inline"> este pacote</span>
                   </ShinyButton>
                 </div>
               </div>
@@ -82,30 +86,35 @@ export function ShowDeMagica() {
 
           {/* Show avulso */}
           <Reveal className="h-full" delay={0.06}>
-            <article className="ingresso ingresso-ouro mx-auto flex h-full w-full max-w-[17rem] flex-col overflow-hidden sm:max-w-sm md:max-w-none">
+            <article className="ingresso ingresso-ouro flex h-full w-full flex-col overflow-hidden">
               <div className="relative aspect-[2/3] w-full border-b-2 border-noite bg-[#38b6ff] md:aspect-[4/3]">
                 <CapaRotativa fotos={FOTOS_CARD_AVULSO} alt={altProduto(avulso)} />
               </div>
-              <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-xl leading-tight">{avulso.nome} avulso</h3>
+              <div className="flex flex-1 flex-col gap-2 p-2.5 md:gap-3 md:p-5">
+                <div className="flex flex-col items-start gap-2 md:flex-row md:flex-wrap md:items-center md:justify-between">
+                  <h3 className="font-display text-base leading-tight md:text-xl">{avulso.nome} avulso</h3>
                   <EtiquetaPreco produto={avulso} />
                 </div>
 
-                <ul className="space-y-1.5">
-                  {avulso.detalhes.map((d) => (
-                    <li key={d} className="flex items-start gap-2 text-base">
-                      <Check className="mt-1 size-4 shrink-0 text-circo" aria-hidden="true" />
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
+                <details className="group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 py-1 text-base font-bold underline decoration-circo decoration-2 underline-offset-4 focus-visible:outline-none">
+                    <span>Ver o que inclui</span>
+                  </summary>
+                  <ul className="mt-2 space-y-1.5">
+                    {avulso.detalhes.map((d) => (
+                      <li key={d} className="flex items-start gap-2 text-base">
+                        <Check className="mt-1 size-4 shrink-0 text-circo" aria-hidden="true" />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
 
                 <div className="mt-auto pt-1">
                   <Button asChild variant="circo" size="grande" className="w-full">
                     <a href={linkWhatsAppProduto(avulso.nome, avulso.fotoReal)} target="_blank" rel="noopener noreferrer">
                       <MessageCircle aria-hidden="true" />
-                      Quero o show de mágica
+                      Quero<span className="hidden md:inline"> o show de mágica</span>
                     </a>
                   </Button>
                 </div>

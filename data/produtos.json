@@ -386,15 +386,17 @@
       "id": "pacote-recrear",
       "nome": "Pacote Recrear",
       "categoria": "recreacao",
-      "preco": null,
+      "preco": 1200,
       "idade": null,
       "detalhes": [
         "2 recreadores",
+        "Atende até 20 crianças",
+        "Duração: 4 horas",
         "Brincadeiras",
         "Oficina de massinha",
         "Bola mania"
       ],
-      "observacao_interna": "Preço ainda não informado pelo André: mostrar \"Consulte valores\". Foto enviada pelo André (crianças em evento; confirmar autorização de imagem).",
+      "observacao_interna": "Preço e detalhes informados pelo André: 2 recreadores, até 20 crianças, 4 horas, R$ 1.200,00.",
       "foto_real": "/fotos/produtos/pacote-recrear.jpg"
     },
     {
