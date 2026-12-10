@@ -39,9 +39,9 @@ export function ShowDeMagica() {
         <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-8">
           {/* Pacote */}
           <Reveal className="h-full">
-            <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
-              <div className="relative aspect-[16/10] w-full border-b-2 border-noite">
-                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(pacote)} posicao="object-[50%_20%]" />
+            <article className="ingresso ingresso-ouro mx-auto flex h-full w-full max-w-[17rem] flex-col overflow-hidden sm:max-w-sm md:max-w-none">
+              <div className="relative aspect-[2/3] w-full border-b-2 border-noite md:aspect-[4/3]">
+                <CapaRotativa fotos={FOTOS_CARD_PACOTE} alt={altProduto(pacote)} />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -82,9 +82,9 @@ export function ShowDeMagica() {
 
           {/* Show avulso */}
           <Reveal className="h-full" delay={0.06}>
-            <article className="ingresso ingresso-ouro flex h-full flex-col overflow-hidden">
-              <div className="relative aspect-[16/10] w-full border-b-2 border-noite bg-[#38b6ff]">
-                <CapaRotativa fotos={FOTOS_CARD} alt={altProduto(avulso)} posicao="object-[50%_20%]" />
+            <article className="ingresso ingresso-ouro mx-auto flex h-full w-full max-w-[17rem] flex-col overflow-hidden sm:max-w-sm md:max-w-none">
+              <div className="relative aspect-[2/3] w-full border-b-2 border-noite bg-[#38b6ff] md:aspect-[4/3]">
+                <CapaRotativa fotos={FOTOS_CARD_AVULSO} alt={altProduto(avulso)} />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -140,4 +140,5 @@ export function ShowDeMagica() {
 const FOTOS_MAGICA = Array.from({ length: 10 }, (_, i) => `/fotos/magica/magica-${String(i + 1).padStart(2, "0")}.jpg`);
 
 /** Capa dos cards de mágica: começa com a foto do coelho e troca ao clicar. */
-const FOTOS_CARD = ["/fotos/magica/capa-coelho.jpg", ...FOTOS_MAGICA];
+const FOTOS_CARD_PACOTE = ["/fotos/magica/capa-coelho.jpg", ...FOTOS_MAGICA];
+const FOTOS_CARD_AVULSO = ["/fotos/magica/capa-varinha.jpg", ...FOTOS_MAGICA];
