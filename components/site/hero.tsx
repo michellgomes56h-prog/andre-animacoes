@@ -22,7 +22,7 @@ export function Hero() {
       className="tema-escuro relative isolate min-h-[88svh] overflow-hidden bg-noite md:min-h-[min(100svh,50rem)]"
     >
       {/* Foto do André (fundo quase preto). A hero NÃO é lazy. */}
-      <picture className="absolute inset-x-0 top-[10svh] z-[-30] block h-[68svh] [filter:brightness(1.1)_saturate(1.15)] md:inset-0 md:top-0 md:h-full md:[filter:none]">
+      <picture className="absolute inset-x-0 top-[7svh] z-[-30] block h-[74svh] [mask-image:linear-gradient(to_bottom,transparent,#000_14%)] md:[mask-image:none] [filter:brightness(1.1)_saturate(1.15)] md:inset-0 md:top-0 md:h-full md:[filter:none]">
         <source media="(min-width: 768px)" srcSet={srcSetDesktop} />
         <img
           {...imgProps}
@@ -36,7 +36,7 @@ export function Hero() {
       </picture>
 
       {/* Camada azul-noite em "screen": o fundo quase preto da foto vira azul, sem apagar o terno (o `lighten` apagava) */}
-      <div aria-hidden="true" className="absolute inset-0 z-[-25] bg-noite mix-blend-screen" />
+      <div aria-hidden="true" className="absolute inset-0 z-[-25] bg-noite mix-blend-screen max-md:hidden" />
 
       {/* Holofote: cone de luz vindo de cima, sobre o André */}
       <div aria-hidden="true" className="holofote absolute inset-x-0 top-0 z-[-20] h-[78%] mix-blend-screen max-md:hidden" />
