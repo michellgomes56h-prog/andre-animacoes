@@ -14,7 +14,7 @@ export function Hero() {
   } = getImageProps({ ...comum, src: "/fotos/hero/hero-desktop-horizontal.jpg", width: 1672, height: 941 });
   const {
     props: { srcSet: srcSetMobile, ...imgProps },
-  } = getImageProps({ ...comum, src: "/fotos/hero/hero-mobile-corpo.jpg", width: 1000, height: 1500 });
+  } = getImageProps({ ...comum, src: "/fotos/hero/hero-mobile-luz.jpg", width: 1000, height: 1500 });
 
   return (
     <section
@@ -22,7 +22,7 @@ export function Hero() {
       className="tema-escuro relative isolate min-h-[88svh] overflow-hidden bg-noite md:min-h-[min(100svh,50rem)]"
     >
       {/* Foto do André (fundo quase preto). A hero NÃO é lazy. */}
-      <picture className="absolute inset-x-0 top-[11svh] z-[-30] block h-[60svh] [filter:brightness(1.3)_contrast(1.06)] md:inset-0 md:top-0 md:h-full md:[filter:none]">
+      <picture className="absolute inset-x-0 top-[10svh] z-[-30] block h-[68svh] [filter:brightness(1.1)_saturate(1.15)] md:inset-0 md:top-0 md:h-full md:[filter:none]">
         <source media="(min-width: 768px)" srcSet={srcSetDesktop} />
         <img
           {...imgProps}
@@ -39,7 +39,7 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 z-[-25] bg-noite mix-blend-screen" />
 
       {/* Holofote: cone de luz vindo de cima, sobre o André */}
-      <div aria-hidden="true" className="holofote absolute inset-x-0 top-0 z-[-20] h-[78%] mix-blend-screen" />
+      <div aria-hidden="true" className="holofote absolute inset-x-0 top-0 z-[-20] h-[78%] mix-blend-screen max-md:hidden" />
 
       <Estrelas variante="hero" />
 
